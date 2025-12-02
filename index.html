@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SMART GADGETS</title>
+  <title>CLOTHING</title>
 
   <style>
     body {
@@ -13,7 +13,6 @@
       color: #fff;
     }
 
-    /* HEADING */
     .heading {
       background: #111;
       padding: 22px;
@@ -24,7 +23,6 @@
       border-bottom: 2px solid #1a1a1a;
     }
 
-    /* CATEGORY BUTTONS */
     .category-buttons {
       display: flex;
       justify-content: center;
@@ -55,7 +53,6 @@
       transform: translateY(-2px);
     }
 
-    /* PRODUCT LIST */
     .products {
       padding: 20px;
       display: flex;
@@ -63,7 +60,6 @@
       gap: 22px;
     }
 
-    /* PRODUCT CARD */
     .product {
       background: #1a1a1a;
       padding: 18px;
@@ -81,7 +77,6 @@
       box-shadow: 0 0 15px rgba(0,123,255,0.3);
     }
 
-    /* PRODUCT IMAGE */
     .product img {
       width: 120px;
       height: 120px;
@@ -91,7 +86,6 @@
       border: 2px solid #222;
     }
 
-    /* PRODUCT INFO */
     .product-info {
       flex: 1;
     }
@@ -105,9 +99,16 @@
       margin: 0 0 10px 0;
       color: #ccc;
       font-size: 14px;
+      white-space: pre-line;
     }
 
-    /* BUY BUTTON */
+    .price {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #00ccff;
+    }
+
     .buy-btn {
       padding: 10px 18px;
       background: linear-gradient(45deg, #0066ff, #00ccff);
@@ -126,7 +127,6 @@
       transform: scale(1.05);
     }
 
-    /* via whatsapp text */
     .whatsapp-text {
       font-size: 10px;
       color: #ccc;
@@ -135,47 +135,41 @@
     }
   </style>
 </head>
+
 <body>
 
-  <div class="heading">SMART GADGETS</div>
+  <div class="heading">CLOTHING</div>
 
-  <!-- CATEGORY BUTTONS -->
   <div class="category-buttons">
-    <button onclick="filterProducts('personal-care')">Personal Care</button>
-    <button onclick="filterProducts('smart-devices')">Smart Devices</button>
+    <button onclick="filterProducts('gents')">GENTS</button>
+    <button onclick="filterProducts('ladies')">LADIES</button>
+    <button onclick="filterProducts('unisex')">UNISEX</button>
   </div>
 
   <!-- PRODUCT LIST -->
   <div class="products" id="productList">
 
-    <!-- PERSONAL CARE -->
-    <div class="product" data-category="personal-care">
-      <img src="https://via.placeholder.com/120?text=Trimmer" alt="Hair Trimmer" />
+    <div class="product" data-category="unisex">
+      <img src="https://via.placeholder.com/120" alt="Product Image" />
       <div class="product-info">
-        <h3>#</h3>
-        <p>#</p>
-        <button class="buy-btn" onclick="sendWhatsapp(this)">Get Now</button>
-        <div class="whatsapp-text">via whatsapp</div>
+        <h3></h3>
+        <p></p>
+
+        <div class="price"></div>
+
+        <button class="buy-btn" onclick="openInstagram()">GET NOW</button>
+        <div class="whatsapp-text">instagram</div>
       </div>
     </div>
-
-    
 
   </div>
 
   <script>
-    const whatsappNumber = "918139072654";
+    // Your Instagram page link
+    const instagramURL = "https://www.instagram.com/tekxo_fashion?igsh=MWI4ZnZraXh0bjQ4dw=="; // change this
 
-    function sendWhatsapp(button) {
-      const productDiv = button.closest(".product-info");
-      const productName = productDiv.querySelector("h3").innerText;
-      const productDesc = productDiv.querySelector("p").innerText;
-
-      const message = `Hello! I'm interested in the product:\n*${productName}*\nDescription: ${productDesc}`;
-      const encodedMessage = encodeURIComponent(message);
-
-      const url = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
-      window.open(url, "_blank");
+    function openInstagram() {
+      window.open(instagramURL, "_blank");
     }
 
     function filterProducts(category) {
@@ -186,10 +180,10 @@
 
       let container = document.getElementById('productList');
       container.innerHTML = "";
+
       combined.forEach(i => container.appendChild(i));
     }
   </script>
 
 </body>
 </html>
-
